@@ -1,0 +1,19 @@
+apiVersion: apps/v1          # Which version of API we’re using
+kind: Deployment             # Type of Kubernetes resource
+metadata:
+  name: todo-api             # Name of deployment
+spec:
+  replicas: 1                # Number of pods
+  selector:                  # How to find the pods
+    matchLabels:
+      app: todo-api
+  template:                  # Pod template
+    metadata:
+      labels:
+        app: todo-api
+    spec:
+      containers:
+      - name: todo-api
+        image: todo-api:1.0  # Image we built
+        ports:
+        - containerPort: 3000

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-api-svc
+spec:
+  selector:
+    app: todo-api            # Matches pods with this label
+  ports:
+    - port: 80               # Expose service on port 80
+      targetPort: 3000       # Forward to pod’s 3000
+  type: NodePort             # Expose externally with a random port
